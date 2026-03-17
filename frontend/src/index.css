@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-ink text-white font-body;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(124, 106, 247, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(240, 192, 64, 0.05) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-light text-white font-display font-semibold
+      px-6 py-3 rounded-xl transition-all duration-200 
+      hover:shadow-[0_0_20px_rgba(124,106,247,0.4)]
+      active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-card border border-border hover:border-primary/50 text-white font-display font-medium
+      px-6 py-3 rounded-xl transition-all duration-200
+      hover:bg-primary/10 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-danger/20 border border-danger/40 hover:bg-danger/30 text-danger font-display font-medium
+      px-6 py-3 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .card {
+    @apply bg-card border border-border rounded-2xl p-6;
+  }
+
+  .input {
+    @apply bg-surface border border-border rounded-xl px-4 py-3 
+      text-white font-body placeholder-muted
+      focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30
+      transition-all duration-200 w-full;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-display font-semibold;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px currentColor;
+  }
+}
+
+/* Animated background noise texture */
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* Number slider custom styles */
+.number-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #7c6af7, #a89bf9);
+  outline: none;
+}
+
+.number-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #7c6af7, 0 4px 12px rgba(124, 106, 247, 0.5);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.number-slider::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+}
+
+/* Timer ring animation */
+@keyframes countdown {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 283; }
+}
+
+.timer-ring {
+  transform-origin: center;
+  transform: rotate(-90deg);
+}

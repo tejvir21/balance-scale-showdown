@@ -1,0 +1,29 @@
+# render.yaml — Deploy on Render.com (free tier)
+# Drop this file in the repo root and connect to Render
+
+services:
+  # ── Backend (Node.js) ─────────────────────────────────────────────────────
+  - type: web
+    name: bss-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false           # Set this in Render dashboard
+      - key: CLIENT_URL
+        sync: false           # Set to your Vercel frontend URL
+
+  # ── Frontend (Static Site via Vite) ──────────────────────────────────────
+  - type: web
+    name: bss-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_BACKEND_URL
+        sync: false           # Set to your Render backend URL
